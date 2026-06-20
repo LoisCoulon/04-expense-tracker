@@ -1,5 +1,6 @@
 import { useState } from "react"
 import type { Expense } from "../types/expense"
+import './style/expenseForm.css'
 
 
 interface ExpenseFormProps{
@@ -41,7 +42,7 @@ function handleSave() {
 
 
     return(
-        <div>
+        <div className="form-container">
             <input onChange={handleNameChange} type="text" placeholder="Nom de la dépense" />
             <input onChange={handleAmountChange} type="number" placeholder="Montant en €" />
             <select onChange={handleCategoryChange} value={category} name="category">

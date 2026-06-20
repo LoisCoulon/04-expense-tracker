@@ -1,4 +1,17 @@
 .item-container {
   margin: 15px;
   max-width: 400px;
+  border: 1px black solid;
+  border-radius: 5px;
+  padding: 5px;
+  text-align: start;
+}
+
+.item-container > button {
+  display: block;
+  margin: 7px auto;
+}
+
+.item-container > p {
+  margin: 3px;
 }

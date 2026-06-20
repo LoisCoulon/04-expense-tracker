@@ -4,6 +4,7 @@ import { mockExpenses } from './datas/mockExpenses'
 import { useEffect, useState } from 'react'
 import ExpenseList from './components/ExpenseList'
 import ExpenseForm from './components/ExpenseForm'
+import ExpenseSummary from './components/ExpenseSummary'
 
 function App() {
   const stored = localStorage.getItem('expenses')
@@ -30,7 +31,8 @@ useEffect(() => {
     <>
       <h1>Tableau de gestion des dépenses</h1>
       <ExpenseForm onSave={createExpense}/>
-      <ExpenseList expenses={expenses} remove={removeExpense}/>    
+      <ExpenseList expenses={expenses} remove={removeExpense}/>   
+      <ExpenseSummary expenses={expenses}/> 
     </>
   )
 }
