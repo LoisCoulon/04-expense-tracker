@@ -1,0 +1,23 @@
+button {
+  margin: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  background-color: white;
+  padding: 5px 10px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  transition-duration: 300ms;
+}
+
+select,
+input {
+  margin: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 5px;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  background-color: white;
+}

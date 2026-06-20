@@ -1,4 +1,5 @@
 import type { Expense } from "../types/expense"
+import './style/expenseItem.css'
 
 interface ExpenseItemProps{
     expense: Expense,
