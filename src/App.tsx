@@ -37,12 +37,14 @@ useEffect(() => {
     <>
       <h1>Tableau de gestion des dépenses</h1>
       <ExpenseForm onSave={createExpense}/>
-      <label htmlFor="">filter par mois :</label>
-      <select value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)}>
+      <div className='filter-container'>
+        <label>Filter par mois :</label>
+      <select id='filter' value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)}>
         <option value="2026-06">Juin 2026</option>
         <option value="2026-05">Mai 2026</option>
         <option value="2026-04">Avril 2026</option>
       </select>
+      </div>
       <ExpenseList expenses={filteredExpenses} remove={removeExpense}/>   
       <ExpenseSummary expenses={filteredExpenses}/> 
     </>

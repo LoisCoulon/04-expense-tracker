@@ -4,6 +4,11 @@ body {
 #root {
   background-color: aliceblue;
 }
+
+#filter {
+  width: 50%;
+}
+
 button {
   margin: 10px;
   border-radius: 5px;

@@ -8,6 +8,8 @@ interface ExpenseItemProps{
 
 export default function ExpenseItem({expense, remove}: ExpenseItemProps) {
 
+    const [year,month,day] = expense.date.split("-")
+    const formated = `${day}/${month}/${year}`
 
 
     return(
@@ -15,7 +17,7 @@ export default function ExpenseItem({expense, remove}: ExpenseItemProps) {
         <p>Nom : {expense.name}</p>
         <p>Montant : {expense.amount} €</p>
         <p>Catégorie : {expense.category}</p>
-        <p>Date : {expense.date}</p>
+        <p>Date : {formated}</p>
         <button onClick={()=>remove(expense.id)}>Supprimer</button>
     </div>
     )
