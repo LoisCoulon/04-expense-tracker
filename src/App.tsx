@@ -6,9 +6,15 @@ import ExpenseList from './components/ExpenseList'
 import ExpenseForm from './components/ExpenseForm'
 import ExpenseSummary from './components/ExpenseSummary'
 
+const now = new Date()
+const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`
+
 function App() {
   const stored = localStorage.getItem('expenses')
   const [expenses, setExpenses] = useState<Expense[]>(stored !== null ? JSON.parse(stored) : mockExpenses)
+  const [selectedMonth, setSelectedMonth] = useState<string>(currentMonth)
+
+  const filteredExpenses = expenses.filter((expense) => expense.date.startsWith(selectedMonth))
 
   function createExpense(newExpense: Omit<Expense, "id">) {
   const expenseWithId: Expense = {
@@ -31,8 +37,14 @@ useEffect(() => {
     <>
       <h1>Tableau de gestion des dépenses</h1>
       <ExpenseForm onSave={createExpense}/>
-      <ExpenseList expenses={expenses} remove={removeExpense}/>   
-      <ExpenseSummary expenses={expenses}/> 
+      <label htmlFor="">filter par mois :</label>
+      <select value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)}>
+        <option value="2026-06">Juin 2026</option>
+        <option value="2026-05">Mai 2026</option>
+        <option value="2026-04">Avril 2026</option>
+      </select>
+      <ExpenseList expenses={filteredExpenses} remove={removeExpense}/>   
+      <ExpenseSummary expenses={filteredExpenses}/> 
     </>
   )
 }
